@@ -1,0 +1,658 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AMC 8 Discount Problems</title>
+    <style>
+        :root {
+            --primary-color: #007bff;
+            --secondary-color: #6c757d;
+            --success-color: #28a745;
+            --danger-color: #dc3545;
+            --background-color: #f8f9fa;
+            --text-color: #343a40;
+            --card-background: #ffffff;
+            --border-color: #dee2e6;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+            background-color: var(--background-color);
+            color: var(--text-color);
+            margin: 0;
+            padding: 0;
+            line-height: 1.6;
+        }
+
+        header {
+            background-color: var(--primary-color);
+            color: white;
+            padding: 20px;
+            text-align: center;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+        }
+
+        .container {
+            max-width: 900px;
+            margin: 20px auto;
+            padding: 0 20px;
+        }
+
+        .card {
+            background-color: var(--card-background);
+            padding: 30px;
+            margin-bottom: 20px;
+            border-radius: 8px;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
+            border: 1px solid var(--border-color);
+        }
+
+        h2, h3 {
+            color: var(--primary-color);
+            border-bottom: 2px solid var(--border-color);
+            padding-bottom: 10px;
+            margin-top: 0;
+        }
+
+        /* Forms and Inputs */
+        input[type="text"], select {
+            padding: 10px;
+            margin-bottom: 10px;
+            border: 1px solid var(--border-color);
+            border-radius: 4px;
+            width: 100%;
+            box-sizing: border-box;
+            font-size: 16px;
+        }
+
+        /* Buttons */
+        button {
+            background-color: var(--primary-color);
+            color: white;
+            padding: 11px 20px; /* Slightly adjusted padding */
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 16px;
+            transition: background-color 0.3s;
+            margin-right: 10px;
+        }
+
+        button:hover {
+            background-color: #0056b3;
+        }
+
+        .btn-secondary {
+            background-color: var(--secondary-color);
+        }
+        .btn-secondary:hover {
+            background-color: #5a6268;
+        }
+
+        .btn-success {
+            background-color: var(--success-color);
+        }
+        .btn-success:hover {
+            background-color: #1e7e34;
+        }
+
+        .btn-danger {
+            background-color: var(--danger-color);
+        }
+        .btn-danger:hover {
+            background-color: #bd2130;
+        }
+
+        /* Quiz Specific Styles */
+        .question-title {
+            font-size: 1.2em;
+            margin-bottom: 15px;
+            font-weight: bold;
+            color: var(--text-color);
+        }
+
+        .option {
+            padding: 10px;
+            margin-bottom: 8px;
+            border: 1px solid var(--border-color);
+            border-radius: 4px;
+            cursor: pointer;
+            transition: background-color 0.2s, border-color 0.2s;
+        }
+
+        .option:hover {
+            background-color: #e9ecef;
+            border-color: var(--primary-color);
+        }
+
+        .selected {
+            background-color: var(--success-color);
+            color: white;
+            border-color: var(--success-color);
+        }
+
+        .correct {
+            background-color: var(--success-color) !important;
+            color: white;
+        }
+
+        .incorrect {
+            background-color: var(--danger-color) !important;
+            color: white;
+        }
+
+        .hint-box {
+            background-color: #fff3cd;
+            color: #856404;
+            padding: 15px;
+            border-radius: 4px;
+            border: 1px solid #ffeeba;
+            margin-top: 15px;
+            display: none;
+        }
+
+        .navigation-buttons {
+            display: flex;
+            justify-content: flex-end;
+            margin-top: 20px;
+        }
+
+        /* Results Page Styles */
+        .results-summary {
+            font-size: 1.2em;
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        .incorrect-solution {
+            border: 1px solid var(--danger-color);
+            padding: 15px;
+            border-radius: 4px;
+            margin-top: 15px;
+            background-color: #f8d7da;
+        }
+
+        .solution-math {
+            margin: 10px 0;
+            padding: 10px;
+            background-color: #e9ecef;
+            border-radius: 4px;
+            overflow-x: auto;
+        }
+        
+        .solution-math p, .solution-math ul, .solution-math ol {
+            margin: 5px 0;
+        }
+        
+        .theory-box {
+            border-left: 5px solid var(--primary-color);
+            padding: 10px;
+            margin: 10px 0;
+            background-color: #f0f8ff;
+        }
+        
+        .tts-controls {
+            display: flex;
+            gap: 10px;
+            align-items: center;
+            margin-top: 15px;
+            margin-bottom: 20px;
+        }
+        .tts-controls select {
+             width: 250px;
+        }
+
+        /* Added style for the highlighted/bolded text in the questions */
+        .highlighted-text {
+            font-weight: bold;
+            color: var(--primary-color);
+        }
+    </style>
+    <script src="https://polyfill.io/v3/polyfill.min.js?features=es6"></script>
+    <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+    <script>
+        MathJax = {
+            tex: {
+                inlineMath: [['$', '$'], ['\\(', '\\)']]
+            }
+        };
+    </script>
+</head>
+<body>
+    <header>
+        <h1>AMC 8 Discount Problems</h1>
+    </header>
+
+    <div class="container">
+        <div id="app-container">
+            </div>
+    </div>
+
+    <script>
+        const appContainer = document.getElementById('app-container');
+        let currentPage = 'home';
+        let studentName = '';
+        let currentQuestionIndex = 0;
+        let answers = Array(20).fill(null); 
+
+        // --- TTS and Voice Functions ---
+        const synth = window.speechSynthesis;
+        let voices = [];
+        let ttsReady = false;
+        let currentUtterance = null;
+
+        function populateVoiceList() {
+            // Filter for English voices for consistency, or Chinese if necessary, but English is requested for all text.
+            voices = synth.getVoices().filter(voice => voice.lang.startsWith('en'));
+            const voiceSelects = document.querySelectorAll('#voice-select');
+            
+            voiceSelects.forEach(voiceSelect => {
+                const selectedIndex = voiceSelect.selectedIndex;
+                voiceSelect.innerHTML = '';
+                
+                if (voices.length === 0) {
+                    const option = document.createElement('option');
+                    option.textContent = "No voices loaded (Try refreshing)";
+                    voiceSelect.appendChild(option);
+                    return;
+                }
+                
+                voices.forEach((voice, index) => {
+                    const option = document.createElement('option');
+                    option.textContent = `${voice.name} (${voice.lang})`;
+                    option.setAttribute('data-name', voice.name);
+                    option.value = index;
+                    // Default to the first English voice
+                    if (!voiceSelect.querySelector('option[selected]')) {
+                         option.selected = true;
+                    }
+                    voiceSelect.appendChild(option);
+                });
+                ttsReady = true;
+
+                // Restore previous selection if possible
+                if (selectedIndex !== -1 && voices[selectedIndex]) {
+                    voiceSelect.value = selectedIndex;
+                }
+            });
+        }
+
+        if (synth.onvoiceschanged !== undefined) {
+            synth.onvoiceschanged = populateVoiceList;
+        } else {
+            setTimeout(populateVoiceList, 100); 
+        }
+        
+        function stopSpeaking() {
+            if (synth.speaking) {
+                synth.cancel();
+            }
+        }
+
+        function speakContent(elementId) {
+            stopSpeaking();
+            
+            const element = document.getElementById(elementId);
+            if (!element) return;
+
+            // Get text, cleaning up math notation for better reading
+            let text = element.innerText || element.textContent;
+            // Simplified math and symbol cleanup for TTS
+            text = text.replace(/(\$|\\\(|\\\))/g, ''); 
+            text = text.replace(/\\(ne|le|ge)/g, ' is not '); 
+            text = text.replace(/\[|\]|\(|\)|\{|\}|\*|_|\\text|\\binom|\\dots|\\cdot|\\times|\\frac|\\pi|\\circ|\\mathrm/g, ' '); 
+            text = text.replace(/\s+/g, ' ').trim();
+
+
+            const voiceSelect = document.getElementById('voice-select');
+            const selectedVoiceIndex = voiceSelect ? voiceSelect.value : 0;
+            const selectedVoice = voices[selectedVoiceIndex];
+
+            const utterance = new SpeechSynthesisUtterance(text);
+            utterance.voice = selectedVoice || voices[0];
+            utterance.rate = 1.0;
+            utterance.pitch = 1.0;
+
+            synth.speak(utterance);
+        }
+
+        // --- View Rendering Functions ---
+
+        function typesetMath() {
+            if (window.MathJax) {
+                MathJax.typesetPromise();
+            }
+        }
+        
+        function startTest() {
+            stopSpeaking();
+            studentName = document.getElementById('student-name').value || 'Guest Student';
+            currentQuestionIndex = 0;
+            answers = Array(questions.length).fill(null);
+            renderTestPage();
+        }
+
+        function selectAnswer(element, qIndex) {
+            const options = document.querySelectorAll('#options-container .option');
+            options.forEach(opt => opt.classList.remove('selected'));
+
+            element.classList.add('selected');
+            
+            answers[qIndex] = element.getAttribute('data-option');
+        }
+
+        function showHint(qIndex) {
+            stopSpeaking();
+            const hintBox = document.getElementById(`hint-box-${qIndex}`);
+            if (hintBox) {
+                hintBox.style.display = 'block';
+                typesetMath();
+                speakContent(`hint-box-${qIndex}`); // Read the hint
+            }
+        }
+
+        function nextQuestion() {
+            stopSpeaking();
+            if (answers[currentQuestionIndex] === null) {
+                alert("Please select an answer before moving to the next question.");
+                return;
+            }
+            if (currentQuestionIndex < questions.length - 1) {
+                currentQuestionIndex++;
+                renderTestPage();
+            } else if (currentQuestionIndex === questions.length - 1) {
+                renderResultsPage();
+            }
+        }
+        
+        function retakeTest() {
+            stopSpeaking();
+            currentPage = 'home';
+            currentQuestionIndex = 0;
+            answers = Array(questions.length).fill(null);
+            renderHomePage();
+        }
+        
+        function renderHomePage() {
+            appContainer.innerHTML = `
+                <div class="card">
+                    <h2>AMC 8 Discount Problems</h2>
+                    <p>This section focuses on **successive percentage changes**, which involve applying multiple increases or decreases (like discounts) sequentially, a core topic in AMC 8/10 quantitative reasoning.</p>
+                    <input type="text" id="student-name" placeholder="Enter your name" value="${studentName}">
+                    <div class="tts-controls">
+                        <select id="voice-select"></select>
+                        <button onclick="speakContent('home-content-for-tts')">Start Reading</button>
+                    </div>
+                    <button class="btn-success" onclick="startTest()">Start Practice (${questions.length} Questions)</button>
+                </div>
+                
+                <div class="card" id="home-content-for-tts">
+                    <h2>Example Analysis: Successive Percentage Change</h2>
+                    
+                    <p>Business is a little slow at Lou’s Fine Shoes, so Lou decides to have a sale. On Friday, Lou increases all of Thursday’s prices by $10\\%$. Over the weekend, Lou advertises the sale: “Ten percent off the listed price. Sale starts Monday.” How much does a pair of shoes cost on Monday that cost $\\$40$ on Thursday?</p>
+                    <p><strong>(A) $\\$36 (B) $\\$39.60 (C) $\\$40 (D) $\\$40.40 (E) $\\$44</strong></p>
+
+                    <div class="theory-box">
+                        <h3>🚀 Problem Type and Solution Strategy</h3>
+                        <h4>Problem Type: Successive Percentage Changes (Increase then Decrease)</h4>
+                        <p>This problem involves two consecutive percentage changes: a $10\\%$ increase, followed by a $10\\%$ decrease on the **new** (Friday's) price.</p>
+                        
+                        <h4>Steps, Method, and Strategy</h4>
+                        <ol>
+                            <li>Calculate the price after the first change (Friday's price): $\\text{Thursday Price} \\times (1 + 0.10)$.</li>
+                            <li>Calculate the price after the second change (Monday's price): $\\text{Friday Price} \\times (1 - 0.10)$.</li>
+                            <li>Alternatively, multiply the original price by the product of the two change factors: $\\text{Original Price} \\times (1 + \\text{Increase Rate}) \\times (1 - \\text{Decrease Rate})$.</li>
+                        </ol>
+                    </div>
+                    
+                    <hr>
+
+                    <h3>🔍 Detailed Analysis: Why (B) $\\$39.60$ is Correct</h3>
+
+                    <div class="solution-math">
+                        <h4>Step 1: Calculate Friday's Price (10% Increase)</h4>
+                        <p>Thursday Price: $\\$40$</p>
+                        <p>Friday's Price = $\\$40 \\times (1 + 0.10) = \\$40 \\times 1.10 = \\$44$</p>
+                        
+                        <h4>Step 2: Calculate Monday's Price (10% Discount on Friday's Price)</h4>
+                        <p>The $10\\%$ off sale is applied to the listed price, which is Friday's price ($\\$44$).</p>
+                        <p>Monday's Price = $\\$44 \\times (1 - 0.10) = \\$44 \\times 0.90$</p>
+
+                        <h4>Step 3: Final Calculation</h4>
+                        <p>Monday's Price = $\\$44 \\times 0.90 = \\$39.60$</p>
+                        
+                        <h4>Alternative Method (Multiplication Factors)</h4>
+                        <p>Final Price = $\\text{Original Price} \\times (1.10) \\times (0.90)$</p>
+                        <p>Final Price = $\\$40 \\times 0.99 = \\$39.60$</p>
+                        
+                        <h4>Conclusion</h4>
+                        <p>The final cost on Monday is $\\$39.60$. **Answer: (B) $\\$39.60**</p>
+
+                        <h4>Key Principle</h4>
+                        <p>Successive percentage changes are **multiplicative** and are **not** equal to the sum of the changes. A $10\\%$ increase followed by a $10\\%$ decrease results in an overall $1\\%$ decrease ($1.10 \\times 0.90 = 0.99$).</p>
+                    </div>
+                </div>
+            `;
+            populateVoiceList();
+            typesetMath();
+        }
+
+        function renderTestPage() {
+            stopSpeaking();
+            currentPage = 'test';
+            const q = questions[currentQuestionIndex];
+            const qNum = currentQuestionIndex + 1;
+            const totalQuestions = questions.length;
+            const selectedAnswer = answers[currentQuestionIndex];
+            
+            function formatQuestionText(text) {
+                // Ensure MathJax renders the question text correctly
+                return `<p>${text}</p>`;
+            }
+
+            appContainer.innerHTML = `
+                <div class="card">
+                    <h2>Practice Question ${qNum} of ${totalQuestions}</h2>
+                    <p>Student: **${studentName}**</p>
+                    <div class="tts-controls">
+                        <select id="voice-select"></select>
+                        <button onclick="speakContent('question-content')">Read Question</button>
+                    </div>
+                    <div id="question-content">
+                        <div class="question-title">${q.qType}</div>
+                        ${formatQuestionText(q.qPassage)}
+                        <div id="options-container">
+                            ${q.options.map((option, index) => `
+                                <div class="option ${selectedAnswer === option.charAt(1) ? 'selected' : ''}" 
+                                     data-option="${option.charAt(1)}" 
+                                     onclick="selectAnswer(this, ${currentQuestionIndex})">
+                                    ${option}
+                                </div>
+                            `).join('')}
+                        </div>
+                    </div>
+
+                    <div id="hint-box-${currentQuestionIndex}" class="hint-box">
+                        <p><strong>Detailed Hint and Strategy:</strong></p>
+                        <div class="solution-math">${q.hint}</div>
+                    </div>
+
+                    <div class="navigation-buttons">
+                        <button class="btn-secondary" onclick="showHint(${currentQuestionIndex})">Show Hint / Strategy</button>
+                        <button class="btn-success" onclick="nextQuestion()">Next Question</button>
+                    </div>
+                </div>
+            `;
+            populateVoiceList(); 
+            typesetMath();
+        }
+
+        function renderResultsPage() {
+            stopSpeaking();
+            currentPage = 'results';
+            let correctCount = 0;
+            const incorrectSolutions = [];
+
+            questions.forEach((q, index) => {
+                // The correct answer is the letter (A, B, C, D, E). The option string starts with the option letter in parentheses.
+                const studentAnswerLetter = answers[index];
+                const correctAnswerLetter = q.options.find(opt => opt.startsWith(`(${q.correct})`)).charAt(1); 
+                
+                const isCorrect = studentAnswerLetter === correctAnswerLetter;
+                if (isCorrect) {
+                    correctCount++;
+                } else {
+                    incorrectSolutions.push({
+                        qNum: index + 1,
+                        qType: q.qType,
+                        questionPassage: q.qPassage,
+                        studentAnswer: studentAnswerLetter ? studentAnswerLetter : 'N/A',
+                        correctAnswer: correctAnswerLetter,
+                        correctOption: q.options.find(opt => opt.charAt(1) === correctAnswerLetter),
+                        solution: q.solution
+                    });
+                }
+            });
+
+            const totalQuestions = questions.length;
+            const reportText = `
+                <div class="results-summary">
+                    <h2>Analysis Report for ${studentName}</h2>
+                    <p>You have completed the practice! You demonstrated excellent focus and diligence in your studies.</p>
+                    <p>You answered **${correctCount}** out of ${totalQuestions} questions correctly.</p>
+                </div>
+                
+                ${incorrectSolutions.length > 0 ? `
+                    <h3>Review of Incorrect Answers (${incorrectSolutions.length} missed)</h3>
+                    <p>Please carefully review the solutions for the problems you missed. Use this as an opportunity to reinforce your understanding of the logic and constraints.</p>
+                    <div id="incorrect-solutions-list">
+                    ${incorrectSolutions.map(item => `
+                        <div class="incorrect-solution">
+                            <h4>Question ${item.qNum} (${item.qType})</h4>
+                            <p><strong>Scenario:</strong> ${item.questionPassage}</p>
+                            <p><strong>Your Answer:</strong> Option ${item.studentAnswer}</p>
+                            <p><strong>Correct Answer:</strong> ${item.correctOption} (Option ${item.correctAnswer})</p>
+                            <p><strong>Detailed Solution and Steps:</strong></p>
+                            <div class="solution-math">${item.solution}</div>
+                        </div>
+                    `).join('')}
+                    </div>
+                ` : `
+                    <h3>Perfect Score!</h3>
+                    <p>You answered all questions correctly. Exceptional work! You have mastered the logical ordering strategy!</p>
+                `}
+                <div style="text-align: center; margin-top: 30px;">
+                    <button class="btn-primary" onclick="retakeTest()">Retake Practice</button>
+                </div>
+            `;
+
+            appContainer.innerHTML = `<div class="card" id="results-report">${reportText}</div>`;
+            populateVoiceList();
+            typesetMath();
+            speakContent('results-report'); // Auto-read the report
+        }
+
+
+        // Questions data (10 Successive Percentage Change Questions)
+        const questions = [
+            // Problem 1: Discount then Tax
+            { 
+                qType: "Successive Change / Discount and Tax",
+                qPassage: "A product originally costs $\\$100$. It is first discounted by $20\\%$. Then, a $10\\%$ sales tax is applied to the discounted price. What is the final price?",
+                options: ["(A) $\\$88", "(B) $\\$90", "(C) $\\$92", "(D) $\\$95", "(E) $\\$100"], 
+                correct: 'A', 
+                hint: "Calculate the price after the discount $(\\$100 \\times 0.80)$. Then apply the tax to that new price $(\\times 1.10)$.", 
+                solution: "Final Price = $\\$100 \\times (1 - 0.20) \\times (1 + 0.10) = \\$100 \\times 0.80 \\times 1.10 = \\$88$. **Answer: (A) $\\$88**"
+            },
+            // Problem 2: Increase then Decrease (Unequal)
+            { 
+                qType: "Successive Change / Unequal Rates",
+                qPassage: "The value of a rare coin increased by $10\\%$ last year, and then decreased by $30\\%$ this year. If the coin started at $\\$200$, what is its current value?",
+                options: ["(A) $\\$154", "(B) $\\$160", "(C) $\\$164", "(D) $\\$170", "(E) $\\$180"], 
+                correct: 'A', 
+                hint: "Use the factors: $200 \\times (1 + 0.10) \\times (1 - 0.30)$.", 
+                solution: "Current Value = $\\$200 \\times 1.10 \\times 0.70 = \\$200 \\times 0.77 = \\$154$. **Answer: (A) $\\$154**"
+            },
+            // Problem 3: Three Successive Changes
+            { 
+                qType: "Successive Change / Net Percentage",
+                qPassage: "The population of a small town increased by $20\\%$, then decreased by $10\\%$, and finally increased by $5\\%$. What is the net percentage change in the population?",
+                options: ["(A) $13.4\\%$ increase", "(B) $15\\%$ increase", "(C) $17.5\\%$ increase", "(D) $8\\%$ decrease", "(E) $13.4\\%$ decrease"], 
+                correct: 'A', 
+                hint: "Find the overall factor: $(1.20) \\times (0.90) \\times (1.05)$. Subtract $1$ from the result to get the percentage change.", 
+                solution: "Overall Factor = $1.20 \\times 0.90 \\times 1.05 = 1.08 \\times 1.05 = 1.134$. Net change is $1.134 - 1 = 0.134$, or $13.4\\%$ increase. **Answer: (A) $13.4\\%$ increase**"
+            },
+            // Problem 4: Reverse Discount with Fixed Amount
+            { 
+                qType: "Reverse Discount / Mixed Change",
+                qPassage: "A book was first discounted by $\\$10$, and then a $20\\%$ tax was added to the resulting price. If the final price was $\\$120$, what was the original price of the book?",
+                options: ["(A) $\\$100", "(B) $\\$110", "(C) $\\$120", "(D) $\\$125", "(E) $\\$130"], 
+                correct: 'B', 
+                hint: "Work backward: The price $P$ before tax satisfies $P \\times 1.20 = \\$120$. Then, the original price $O$ satisfies $O - \\$10 = P$.", 
+                solution: "1. **Price before tax ($P$):** $P \\times 1.20 = \\$120 \\implies P = \\$120 / 1.20 = \\$100$.<br>2. **Original Price ($O$):** $O - \\$10 = \\$100 \\implies O = \\$110$. **Answer: (B) $\\$110**"
+            },
+            // Problem 5: Comparing Two Successive Changes
+            { 
+                qType: "Successive Change / Comparison",
+                qPassage: "A price is changed by two successive operations: (A) increased by $10\\%$ then decreased by $10\\%$, or (B) increased by $20\\%$ then decreased by $20\\%$. If the original price is the same, which final price is lower?",
+                options: ["(A) Price A", "(B) Price B", "(C) They are the same", "(D) Cannot be determined", "(E) Depends on original price"], 
+                correct: 'B', 
+                hint: "Calculate the net factor for each. (A) $1.10 \\times 0.90 = 0.99$. (B) $1.20 \\times 0.80 = 0.96$. The one with the smaller factor is the lower price.", 
+                solution: "1. **Price A Factor:** $1.10 \\times 0.90 = 0.99$. (1\\% loss)<br>2. **Price B Factor:** $1.20 \\times 0.80 = 0.96$. (4\\% loss)<br>Since $0.96 < 0.99$, Price B is lower. **Answer: (B) Price B**"
+            },
+            // Problem 6: Finding the Second Discount Rate
+            { 
+                qType: "Successive Discount / Unknown Rate",
+                qPassage: "A $\\$500$ laptop is first discounted by $10\\%$. The total effective discount is $19\\%$. What was the second discount rate applied to the sale price?",
+                options: ["(A) $9\\%$", "(B) $10\\%$", "(C) $11\\%$", "(D) $15\\%$", "(E) $19\\%$"], 
+                correct: 'B', 
+                hint: "Total factor is $1 - 0.19 = 0.81$. First factor is $0.90$. Second factor $R_2$ satisfies $0.90 \\times R_2 = 0.81$.", 
+                solution: "1. **Overall Factor:** $1 - 0.19 = 0.81$.<br>2. **Equation:** $0.90 \\times R_2 = 0.81$.<br>3. **Solve for $R_2$:** $R_2 = 0.81 / 0.90 = 0.9$.<br>4. **Second Discount Rate:** $1 - 0.9 = 0.1$, or $10\\%$. **Answer: (B) $10\\%$**"
+            },
+            // Problem 7: Price Fluctuation (Decrease, Decrease, Increase)
+            { 
+                qType: "Successive Change / Multiple Rates",
+                qPassage: "An item's price first decreased by $10\\%$, then decreased by $10\\%$ again, and finally increased by $20\\%$. What is the net percentage change from the original price?",
+                options: ["(A) $3.2\\%$ increase", "(B) $1.2\\%$ increase", "(C) $0\\%$ change", "(D) $2.8\\%$ decrease", "(E) $10\\%$ decrease"], 
+                correct: 'D', 
+                hint: "Multiply the factors: $0.90 \\times 0.90 \\times 1.20$. Compare the result to $1$.", 
+                solution: "Overall Factor = $(1 - 0.10) \\times (1 - 0.10) \\times (1 + 0.20) = 0.90 \\times 0.90 \\times 1.20$.<br>$0.81 \\times 1.20 = 0.972$.<br>Net change $= 0.972 - 1 = -0.028$, or $2.8\\%$ decrease. **Answer: (D) $2.8\\%$ decrease**"
+            },
+            // Problem 8: Combined discount vs single discount.
+            { 
+                qType: "Successive Discount / Comparison",
+                qPassage: "Which is a better deal for the customer on a $\\$100$ item? (A) Two successive discounts of $20\\%$ each. (B) A single discount of $40\\%$.",
+                options: ["(A) Two $20\\%$ discounts", "(B) Single $40\\%$ discount", "(C) They are the same", "(D) Depends on the initial price", "(E) Need more information"], 
+                correct: 'B', 
+                hint: "Calculate the total factor for each. (A) $0.80 \\times 0.80 = 0.64$. (B) $1 - 0.40 = 0.60$. The smaller factor (lower price) is the better deal.", 
+                solution: "1. **Option A Factor:** $0.80 \\times 0.80 = 0.64$. Final price is $64\\%$ of original. (Total discount $36\\%$).<br>2. **Option B Factor:** $1 - 0.40 = 0.60$. Final price is $60\\%$ of original. (Total discount $40\\%$).<br>Since $60\\%$ is lower than $64\\%$, the single $40\\%$ discount is the better deal. **Answer: (B) Single $40\\%$ discount**"
+            },
+            // Problem 9: Price fluctuation (increase, decrease, increase) - Same Percentage
+            { 
+                qType: "Successive Change / Net Percentage",
+                qPassage: "A product is subject to three sequential changes: a $20\\%$ increase, a $20\\%$ decrease, and then another $20\\%$ increase. What is the net percentage change in the price?",
+                options: ["(A) $15.2\\%$ increase", "(B) $20\\%$ increase", "(C) $4\\%$ decrease", "(D) $1.52\\%$ increase", "(E) $12\\%$ increase"], 
+                correct: 'A', 
+                hint: "Multiply the factors: $1.20 \\times 0.80 \\times 1.20$.", 
+                solution: "Overall Factor = $1.20 \\times 0.80 \\times 1.20 = 0.96 \\times 1.20 = 1.152$.<br>Net change $= 1.152 - 1 = 0.152$, or $15.2\\%$ increase. **Answer: (A) $15.2\\%$ increase**"
+            },
+            // Problem 10: Finding the Second Increase Rate
+            { 
+                qType: "Successive Change / Unknown Increase",
+                qPassage: "The membership fee at a gym was raised by $20\\%$ one year, and then raised by $x\\%$ the following year. If the total percentage increase over the two years was $44\\%$, what is the value of $x$?",
+                options: ["(A) $18\\%$", "(B) $20\\%$", "(C) $22\\%$", "(D) $24\\%$", "(E) $25\\%$"], 
+                correct: 'B', 
+                hint: "Total factor is $1.44$. First factor is $1.20$. Second factor $R_2$ satisfies $1.20 \\times R_2 = 1.44$.", 
+                solution: "1. **Overall Factor:** $1 + 0.44 = 1.44$.<br>2. **Equation:** $1.20 \\times R_2 = 1.44$.<br>3. **Solve for $R_2$:** $R_2 = 1.44 / 1.20 = 1.2$.<br>4. **Second Increase Rate ($x$):** $x = 1.2 - 1 = 0.2$, or $20\\%$. **Answer: (B) $20\\%$**"
+            }
+        ];
+
+        // Call renderHomePage to load the new content on initial page load
+        document.addEventListener('DOMContentLoaded', () => {
+            renderHomePage();
+        });
+
+    </script>
+</body>
+</html>
